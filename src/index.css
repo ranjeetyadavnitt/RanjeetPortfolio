@@ -1,0 +1,362 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-dark-950 text-gray-100 font-sans antialiased;
+  }
+}
+
+@layer components {
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-primary-500 to-accent-600 hover:from-primary-600 hover:to-accent-700 text-white text-sm sm:text-base font-semibold rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 w-full sm:w-auto;
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 border-2 border-accent-500 text-accent-400 text-sm sm:text-base font-semibold rounded-lg hover:bg-accent-500 hover:text-white transition-all duration-300 w-full sm:w-auto;
+  }
+  
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 border-2 border-gray-600 text-gray-300 text-sm sm:text-base font-semibold rounded-lg hover:border-primary-500 hover:text-primary-400 transition-all duration-300 w-full sm:w-auto;
+  }
+  
+  /* Cards */
+  .card {
+    @apply bg-dark-800 border border-dark-700 rounded-2xl p-4 sm:p-6 transition-all duration-300 hover:border-accent-500 hover:shadow-lg hover:shadow-accent-500/20;
+  }
+  
+  .card-interactive {
+    @apply bg-dark-800 border border-dark-700 rounded-2xl p-4 sm:p-6 transition-all duration-300 hover:border-accent-500 hover:shadow-xl hover:shadow-accent-500/30 hover:-translate-y-2;
+  }
+  
+  .card-gradient {
+    @apply bg-gradient-to-br from-primary-500/20 to-accent-600/20 border border-primary-500/30 rounded-2xl p-4 sm:p-6;
+  }
+
+  .card-gradient-pink {
+    @apply bg-gradient-to-br from-primary-600/30 to-primary-500/20 border border-primary-500/40 rounded-2xl p-6 sm:p-8;
+  }
+  
+  /* Section Headers */
+  .section-title {
+    @apply text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent;
+  }
+  
+  .section-subtitle {
+    @apply text-base sm:text-lg text-gray-400;
+  }
+  
+  /* Text Utilities */
+  .text-muted {
+    @apply text-gray-400;
+  }
+  
+  .text-subtle {
+    @apply text-gray-500 text-xs sm:text-sm;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-400 to-accent-500 bg-clip-text text-transparent;
+  }
+  
+  /* Decorative Elements */
+  .geometric-triangle {
+    @apply absolute w-24 sm:w-32 md:w-40 h-24 sm:h-32 md:h-40 opacity-20;
+  }
+
+  .geometric-circle {
+    @apply absolute rounded-full opacity-10;
+  }
+
+  /* Mobile Optimizations */
+  @media (max-width: 640px) {
+    .btn-primary,
+    .btn-secondary,
+    .btn-outline {
+      @apply w-full;
+    }
+  }
+
+
+  .accent-badge {
+    @apply inline-block px-4 py-2 bg-accent-500/20 border border-accent-500/50 rounded-full text-accent-400 text-sm font-medium;
+  }
+
+  .accent-highlight {
+    @apply text-accent-400 font-semibold;
+  }
+
+  .primary-highlight {
+    @apply text-primary-400 font-semibold;
+  }
+  
+  /* Gradients */
+  .gradient-primary {
+    @apply bg-gradient-to-r from-primary-600 to-primary-500;
+  }
+
+  .gradient-accent {
+    @apply bg-gradient-to-r from-accent-600 to-accent-500;
+  }
+
+  .gradient-warm {
+    @apply bg-gradient-to-br from-primary-600 via-accent-600 to-primary-500;
+  }
+
+  .overlay-gradient {
+    @apply absolute inset-0 bg-gradient-to-br from-primary-500/10 to-accent-600/10 pointer-events-none;
+  }
+  
+  /* Image Frames */
+  .image-frame-accent {
+    @apply rounded-3xl border-4 border-accent-500 overflow-hidden shadow-2xl shadow-accent-500/30;
+  }
+
+  .image-frame-primary {
+    @apply rounded-3xl border-4 border-primary-500 overflow-hidden shadow-2xl shadow-primary-500/30;
+  }
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+.animation-delay-6000 {
+  animation-delay: 6s;
+}
+
+/* Smooth Scroll */
+@supports (scroll-behavior: smooth) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Cursor Styling */
+* {
+  cursor: none;
+}
+
+body {
+  cursor: none;
+}
+
+a, button {
+  cursor: none;
+}
+
+/* Circular Arrow Animation */
+@keyframes circleRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(244, 63, 94, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0);
+  }
+}
+
+/* Circular Arrow Button Styling */
+.circular-arrow {
+  @apply inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-accent-500 bg-accent-500/10 text-accent-400 hover:bg-accent-500/30 transition-all duration-300 relative;
+}
+
+.circular-arrow:hover {
+  animation: pulse-ring 1.5s infinite;
+}
+
+.circular-arrow svg {
+  @apply transition-transform duration-300;
+}
+
+.circular-arrow:hover svg {
+  @apply rotate-180;
+}
+
+/* Arrow with circle effect */
+.arrow-circle {
+  @apply inline-flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-full border-2 border-accent-400 bg-gradient-to-br from-accent-500/20 to-primary-500/10 text-accent-400 hover:border-accent-300 hover:from-accent-500/40 hover:to-primary-500/30 transition-all duration-300 transform hover:scale-110 relative overflow-hidden;
+}
+
+.arrow-circle::before {
+  content: '';
+  @apply absolute inset-0 rounded-full border-2 border-transparent border-t-accent-400 border-r-accent-400 opacity-0 transition-opacity;
+  animation: circleRotate 2s linear infinite;
+}
+
+.arrow-circle:hover::before {
+  @apply opacity-100;
+}
+
+/* Smooth hover effects for interactive elements */
+a:hover,
+button:hover {
+  @apply transition-all duration-300;
+}
+
+/* Link hover effect */
+a {
+  @apply relative;
+}
+
+a::after {
+  content: '';
+  @apply absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-accent-400 to-primary-400 transition-all duration-300;
+}
+
+a:hover::after {
+  @apply w-full;
+}
+
+/* Loading Screen Animation */
+@keyframes loading-line {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.loading-line {
+  animation: loading-line 2s ease-in-out infinite;
+}
+
+/* Scroll Animation Effects */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Animation Classes */
+.animate-on-scroll {
+  opacity: 0;
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-on-scroll.visible {
+  opacity: 1;
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.section-heading-animate {
+  opacity: 0;
+  transform: scale(0.95) translateY(20px);
+}
+
+.section-heading-animate.visible {
+  animation: fadeInScale 0.7s ease-out forwards;
+  animation-delay: 0.1s;
+}
+
+.section-subtitle-animate {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.section-subtitle-animate.visible {
+  animation: fadeInUp 0.7s ease-out forwards;
+  animation-delay: 0.2s;
+}
+
+.card-animate {
+  opacity: 0;
+  transform: scale(0.95) translateY(20px);
+}
+
+.card-animate.visible {
+  animation: fadeInScale 0.6s ease-out forwards;
+}
+
+.card-animate:nth-child(1).visible {
+  animation-delay: 0.1s;
+}
+
+.card-animate:nth-child(2).visible {
+  animation-delay: 0.2s;
+}
+
+.card-animate:nth-child(3).visible {
+  animation-delay: 0.3s;
+}
+
+.card-animate:nth-child(4).visible {
+  animation-delay: 0.4s;
+}
+
+.card-animate:nth-child(5).visible {
+  animation-delay: 0.5s;
+}
+
+.card-animate:nth-child(6).visible {
+  animation-delay: 0.6s;
+}
+
+
